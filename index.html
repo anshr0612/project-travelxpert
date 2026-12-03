@@ -1,152 +1,1016 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelXpert - Your Dream Vacation Starts Here</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <i class="fas fa-plane"></i>
-                <span>TravelXpert</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#destinations" class="nav-link">Destinations</a></li>
-                <li><a href="#packages" class="nav-link">Packages</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>TravelXpert — Free Trip Planner, Budget Calculator & Packing Lists</title>
+    <meta name="description" content="Plan real trips for free: day-by-day itineraries, honest budget estimates in rupees, a trip cost calculator and smart packing checklists. No sign-up, no booking fees." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --ocean:#0B3D5C;
+        --ocean-deep:#082C42;
+        --ocean-ink:#062338;
+        --amber:#FF8A3D;
+        --amber-deep:#E56F1F;
+        --cream:#FFF6E8;
+        --cream-2:#FFEEDD;
+        --paper:#FFFDF8;
+        --ink:#14232E;
+        --ink-soft:#43545F;
+        --line:#14232E;
+        --good:#1E7A46;
+        --warn:#B45309;
+        --shadow:7px 7px 0 var(--ink);
+        --shadow-sm:4px 4px 0 var(--ink);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --cream:#0A2A3F;
+          --cream-2:#0E344C;
+          --paper:#0D3049;
+          --ink:#FFF3E2;
+          --ink-soft:#B9CBD6;
+          --line:#FF8A3D;
+          --shadow:7px 7px 0 rgba(0,0,0,.55);
+          --shadow-sm:4px 4px 0 rgba(0,0,0,.55);
+          --good:#5FD598;
+          --warn:#FFB35C;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Public Sans",system-ui,sans-serif;
+        background:var(--cream);
+        color:var(--ink);
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3,.display{font-family:"Archivo",system-ui,sans-serif;line-height:1.05;margin:0}
+      img{max-width:100%;display:block}
+      a{color:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+      :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+      /* ---------- Nav ---------- */
+      .nav{
+        position:sticky;top:0;z-index:50;
+        background:var(--ocean);
+        color:#FFF6E8;
+        border-bottom:3px solid var(--ocean-ink);
+      }
+      .nav-inner{
+        max-width:1180px;margin:0 auto;padding:.6rem 1rem;
+        display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+      }
+      .brand{font-family:"Archivo";font-weight:900;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;color:#FFF6E8;display:flex;align-items:center;gap:.5rem}
+      .brand .dot{color:var(--amber)}
+      .brand svg{flex:none}
+      .nav-links{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+      .nav-links a{
+        text-decoration:none;font-weight:600;font-size:.95rem;color:#FFF6E8;
+        padding:.55rem .8rem;border-radius:9px;min-height:2.25rem;display:inline-flex;align-items:center;
+      }
+      .nav-links a:hover{background:rgba(255,246,232,.14)}
+      .nav-cta{background:var(--amber);color:#14232E !important;font-weight:800 !important}
+      .nav-cta:hover{background:#ffa266 !important}
+
+      .wrap{max-width:1180px;margin:0 auto;padding:0 1rem}
+
+      /* ---------- Hero ---------- */
+      .hero{border-bottom:3px solid var(--line)}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0;max-width:1180px;margin:0 auto}
+      .hero-copy{padding:3.2rem 2rem 3rem 1rem;display:flex;flex-direction:column;justify-content:center;gap:1.1rem}
+      .hero h1{font-size:clamp(2.4rem,5.6vw,4.3rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+      .hero h1 .hl{background:var(--amber);color:#14232E;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+      .hero p.lede{font-size:1.13rem;color:var(--ink-soft);max-width:34rem;margin:0}
+      .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.4rem}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+        font-family:"Archivo";font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;
+        padding:.8rem 1.4rem;border:2.5px solid var(--line);border-radius:12px;min-height:3rem;
+        transition:transform .12s ease, box-shadow .12s ease;
+      }
+      .btn-amber{background:var(--amber);color:#14232E;box-shadow:var(--shadow-sm)}
+      .btn-amber:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+      .btn-ghost{background:var(--paper);color:var(--ink)}
+      .btn-ghost:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+      .hero-stats{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:.6rem}
+      .hero-stats div{border-left:4px solid var(--amber);padding-left:.7rem}
+      .hero-stats b{font-family:"Archivo";font-size:1.35rem;display:block;line-height:1}
+      .hero-stats span{font-size:.85rem;color:var(--ink-soft)}
+      .hero-photo{position:relative;min-height:340px}
+      .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .hero-photo .tag{
+        position:absolute;left:1rem;bottom:1rem;background:var(--ocean);color:#FFF6E8;
+        font-weight:700;font-size:.85rem;padding:.5rem .8rem;border:2px solid #FFF6E8;border-radius:9px;
+      }
+
+      /* ---------- Sections ---------- */
+      section{scroll-margin-top:84px}
+      .section{padding:3.6rem 0}
+      .section-head{display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.8rem}
+      .section-num{
+        font-family:"Archivo";font-weight:900;font-size:1rem;background:var(--ocean);color:#FFF6E8;
+        border:2.5px solid var(--line);border-radius:10px;padding:.45rem .7rem;box-shadow:var(--shadow-sm);
+      }
+      .section-head h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:900;text-transform:uppercase;letter-spacing:-.015em}
+      .section-head p{width:100%;color:var(--ink-soft);max-width:44rem;margin:.2rem 0 0;font-size:1.02rem}
+      .band-ocean{background:var(--ocean);color:#FFF6E8;border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+      .band-ocean .section-head p{color:#CFE0EA}
+      .band-ocean .section-num{background:var(--amber);color:#14232E}
+      .band-paper{background:var(--paper);border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
+
+      /* ---------- Cards & forms ---------- */
+      .card{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);color:var(--ink)}
+      .band-ocean .card{box-shadow:7px 7px 0 rgba(0,0,0,.45)}
+      .form-card{padding:1.6rem}
+      .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+      .field{display:flex;flex-direction:column;gap:.35rem}
+      .field.full{grid-column:1/-1}
+      .field label{font-weight:700;font-size:.9rem}
+      .field .hint{font-size:.8rem;color:var(--ink-soft);font-weight:400}
+      .field input,.field select{
+        font:inherit;font-size:1rem;padding:.6rem .7rem;border:2px solid var(--line);border-radius:10px;
+        background:var(--cream);color:var(--ink);width:100%;
+      }
+      @media (prefers-color-scheme: dark){
+        .field input,.field select{background:#0A2A3F}
+      }
+      .form-actions{margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+      .form-error{display:none;background:#FDE8E8;border:2px solid #B3261E;color:#7A1710;border-radius:10px;padding:.7rem .9rem;font-weight:600;margin-top:1rem}
+      .form-error.show{display:block}
+
+      /* ---------- Planner output ---------- */
+      .plan-output{margin-top:2rem;display:none}
+      .plan-output.show{display:block}
+      .plan-summary{
+        display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem;
+      }
+      .stat-box{background:var(--amber);border:2.5px solid var(--line);border-radius:12px;padding:.9rem 1rem;box-shadow:var(--shadow-sm);color:#14232E}
+      .stat-box.alt{background:var(--paper)}
+      @media (prefers-color-scheme: dark){.stat-box.alt{color:var(--ink)}}
+      .stat-box b{font-family:"Archivo";font-size:1.45rem;display:block;line-height:1.1}
+      .stat-box span{font-size:.82rem;font-weight:600;opacity:.85}
+      .verdict{border:2.5px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-weight:600;margin-bottom:1.6rem;background:var(--cream-2)}
+      .verdict.good{border-color:var(--good)}
+      .verdict.tight{border-color:var(--warn)}
+      .cols-2{display:grid;grid-template-columns:1fr 1.4fr;gap:1.6rem;align-items:start}
+      .budget-card{padding:1.4rem}
+      .budget-card h3,.days-card h3{font-size:1.25rem;font-weight:800;margin-bottom:1rem}
+      .brow{margin-bottom:.95rem}
+      .brow-top{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;gap:1rem}
+      .brow-top span:last-child{font-family:"Archivo"}
+      .bar{height:16px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--cream);margin-top:.3rem}
+      .bar i{display:block;height:100%;background:var(--amber)}
+      .bar.ocean i{background:var(--ocean)}
+      @media (prefers-color-scheme: dark){.bar.ocean i{background:var(--amber)}}
+      .budget-total{border-top:2px dashed var(--ink-soft);padding-top:.8rem;margin-top:.4rem;display:flex;justify-content:space-between;font-family:"Archivo";font-weight:900;font-size:1.15rem}
+      .fineprint{font-size:.82rem;color:var(--ink-soft);margin-top:.8rem}
+      .days-card{padding:1.4rem}
+      .day{border:2px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem;background:var(--cream)}
+      @media (prefers-color-scheme: dark){.day{background:#0A2A3F}}
+      .day:last-child{margin-bottom:0}
+      .day-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.55rem}
+      .day-head b{font-family:"Archivo";font-size:1.08rem}
+      .day-head span{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+      .slot{display:grid;grid-template-columns:92px 1fr;gap:.7rem;padding:.35rem 0}
+      .slot em{font-style:normal;font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--amber-deep);padding-top:.15rem}
+      @media (prefers-color-scheme: dark){.slot em{color:var(--amber)}}
+      .slot p{margin:0;font-size:.95rem}
+      .slot p b{display:block;font-size:.98rem}
+
+      /* ---------- Explorer ---------- */
+      .chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.6rem}
+      .chip{
+        font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;
+        padding:.5rem 1rem;border:2.5px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);min-height:2.5rem;
+      }
+      .chip[aria-pressed="true"]{background:var(--ocean);color:#FFF6E8}
+      .dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+      .dest-card{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease, box-shadow .12s ease}
+      .dest-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+      .dest-card img{width:100%;height:180px;object-fit:cover;border-bottom:2.5px solid var(--line)}
+      .dest-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+      .dest-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+      .dest-body h3{font-size:1.4rem;font-weight:900}
+      .dest-region{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+      .dest-tag{flex:none;background:var(--cream-2);border:2px solid var(--line);border-radius:99px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:.25rem .6rem}
+      .dest-famous{font-size:.93rem;color:var(--ink-soft);margin:0}
+      .dest-facts{list-style:none;margin:.3rem 0 0;padding:.8rem 0 0;border-top:2px dashed var(--ink-soft);display:grid;gap:.4rem;font-size:.9rem}
+      .dest-facts li{display:flex;justify-content:space-between;gap:1rem}
+      .dest-facts li span:first-child{color:var(--ink-soft);font-weight:600}
+      .dest-facts li span:last-child{font-weight:700;text-align:right}
+      .dest-body .btn{margin-top:auto;padding:.65rem 1rem;font-size:.92rem;min-height:2.75rem}
+
+      /* ---------- Calculator ---------- */
+      .calc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:start}
+      .calc-result{padding:1.5rem;position:sticky;top:96px}
+      .calc-result .big{font-family:"Archivo";font-weight:900;font-size:2.4rem;line-height:1;color:var(--ocean)}
+      @media (prefers-color-scheme: dark){.calc-result .big{color:var(--amber)}}
+      .calc-lines{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.5rem;font-size:.95rem}
+      .calc-lines li{display:flex;justify-content:space-between;gap:1rem;border-bottom:2px dashed var(--ink-soft);padding-bottom:.45rem}
+      .calc-lines li b{font-family:"Archivo"}
+      .calc-per{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+      .calc-per div{flex:1;min-width:130px;background:var(--cream-2);border:2px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+      .calc-per b{font-family:"Archivo";font-size:1.2rem;display:block}
+      .calc-per span{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+      input[type="range"]{width:100%;accent-color:var(--amber-deep);min-height:2.25rem}
+
+      /* ---------- Packing ---------- */
+      .pack-progress{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}
+      .pack-progress .bar{flex:1;min-width:180px;margin:0;height:20px}
+      .pack-progress b{font-family:"Archivo";font-size:1.05rem}
+      .pack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+      .pack-group{border:2px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:var(--cream)}
+      @media (prefers-color-scheme: dark){.pack-group{background:#0A2A3F}}
+      .pack-group h4{font-family:"Archivo";font-size:1rem;margin:0 0 .6rem;text-transform:uppercase;letter-spacing:.03em}
+      .pack-item{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem .3rem;border-radius:8px;cursor:pointer;min-height:2.5rem}
+      .pack-item:hover{background:rgba(255,138,61,.14)}
+      .pack-item input{width:1.3rem;height:1.3rem;flex:none;margin-top:.15rem;accent-color:var(--ocean)}
+      .pack-item span{font-size:.95rem}
+      .pack-item input:checked + span{text-decoration:line-through;opacity:.6}
+
+      footer{background:var(--ocean-ink);color:#CFE0EA;padding:2.4rem 0 2rem;border-top:3px solid var(--line)}
+      footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.6rem}
+      footer h3{color:#FFF6E8;font-size:1.3rem;margin-bottom:.5rem}
+      footer p,footer li{font-size:.92rem}
+      footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+      footer a{color:#FFD9B8;text-decoration:none;font-weight:600}
+      footer a:hover{text-decoration:underline}
+      .foot-note{border-top:1px solid rgba(255,246,232,.25);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#9FB8C6}
+
+      @media (max-width:960px){
+        .dest-grid{grid-template-columns:repeat(2,1fr)}
+        .cols-2,.calc-grid{grid-template-columns:1fr}
+        .calc-result{position:static}
+        .hero-grid{grid-template-columns:1fr}
+        .hero-copy{padding:2.2rem 1rem 1.6rem}
+        .hero-photo{min-height:260px;order:-1}
+        .plan-summary{grid-template-columns:repeat(2,1fr)}
+        footer .cols{grid-template-columns:1fr}
+      }
+      @media (max-width:600px){
+        .dest-grid,.form-grid,.pack-grid{grid-template-columns:1fr}
+        .slot{grid-template-columns:88px 1fr}
+        .slot em{font-size:.7rem;letter-spacing:.03em}
+        .section{padding:2.6rem 0}
+        .nav-inner{gap:.4rem}
+        .brand{font-size:1.15rem}
+        .nav-links a{padding:.5rem .55rem;font-size:.88rem}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *{transition:none !important}
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="TravelXpert home">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#FF8A3D" stroke-width="2.4"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#FF8A3D"/></svg>
+          Travel<span class="dot">Xpert</span>
+        </a>
+        <div class="nav-links">
+          <a href="#planner">Trip Planner</a>
+          <a href="#explore">Destinations</a>
+          <a href="#budget">Budget Calculator</a>
+          <a href="#packing">Packing List</a>
+          <a class="nav-cta" href="#planner">Plan a trip — free</a>
         </div>
+      </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Discover Your Next Adventure</h1>
-            <p class="hero-subtitle">Unforgettable journeys await you. Book your dream vacation today!</p>
-            <div class="search-box">
-                <div class="search-input-group">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <select id="destination">
-                        <option>Destination</option>
-                        <option>Maldives</option>
-                        <option>Paris</option>
-                        <option>Bali</option>
-                        <option>Dubai</option>
-                    </select>
-                </div>
-                <div class="search-input-group">
-                    <i class="fas fa-calendar"></i>
-                    <input type="date" id="checkin">
-                </div>
-                <div class="search-input-group">
-                    <i class="fas fa-calendar"></i>
-                    <input type="date" id="checkout">
-                </div>
-                <button class="search-btn" onclick="searchPackages()">
-                    <i class="fas fa-search"></i> Search
-                </button>
-            </div>
+    <header class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Plan the trip. <span class="hl">Know the cost.</span> Pack right.</h1>
+          <p class="lede">TravelXpert builds you a real day-by-day itinerary, splits your budget honestly in rupees, and makes a packing list that matches your destination and season. No sign-up, no booking fees, no made-up prices — every cost is a clearly labelled estimate.</p>
+          <div class="hero-actions">
+            <a class="btn btn-amber" href="#planner">Build my itinerary</a>
+            <a class="btn btn-ghost" href="#explore">Explore destinations</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>12</b><span>destinations with real facts</span></div>
+            <div><b>4</b><span>free tools on this page</span></div>
+            <div><b>₹0</b><span>fees, sign-ups or bookings</span></div>
+          </div>
         </div>
-    </section>
-
-    <!-- Destinations -->
-    <section id="destinations" class="destinations">
-        <div class="container">
-            <h2 class="section-title">Popular Destinations</h2>
-            <div class="destinations-grid" id="destinations-grid">
-                <!-- Dynamic content loaded by JS -->
-            </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1600&auto=format&fit=crop" alt="Ulun Danu Bratan temple among rice terraces in Bali, Indonesia" />
+          <span class="tag">Ulun Danu Bratan Temple · Bali</span>
         </div>
-    </section>
+      </div>
+    </header>
 
-    <!-- Packages -->
-    <section id="packages" class="packages">
-        <div class="container">
-            <h2 class="section-title">Best Packages</h2>
-            <div class="packages-grid" id="packages-grid">
-                <!-- Dynamic content loaded by JS -->
+    <main>
+      <!-- ============ 1. TRIP PLANNER ============ -->
+      <section class="section" id="planner">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2>Trip Planner</h2>
+            <p>Tell us where, when and what you can spend. You get a day-by-day plan — morning, afternoon, evening — and a budget split that adds up to exactly the number you entered.</p>
+          </div>
+
+          <form class="card form-card" id="plannerForm" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="pDest">Destination</label>
+                <select id="pDest" required></select>
+              </div>
+              <div class="field">
+                <label for="pStart">Trip starts</label>
+                <input type="date" id="pStart" required />
+              </div>
+              <div class="field">
+                <label for="pEnd">Trip ends</label>
+                <input type="date" id="pEnd" required />
+              </div>
+              <div class="field">
+                <label for="pTravellers">Travellers</label>
+                <input type="number" id="pTravellers" min="1" max="30" value="2" required />
+              </div>
+              <div class="field">
+                <label for="pBudget">Total budget (₹) <span class="hint">— for the whole group, not including travel to the destination</span></label>
+                <input type="number" id="pBudget" min="1000" step="500" value="40000" required />
+              </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <h2 class="section-title">Gallery</h2>
-            <div class="gallery-grid">
-                <!-- Images loaded dynamically -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-amber">Build my itinerary</button>
+              <button type="button" class="btn btn-ghost" id="copyPlanBtn" hidden>Copy plan as text</button>
             </div>
-        </div>
-    </section>
+            <div class="form-error" id="plannerError" role="alert"></div>
+          </form>
 
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <form class="contact-form" id="contact-form">
-                <div class="form-group">
-                    <input type="text" id="name" placeholder="Your Name" required>
-                    <input type="email" id="email" placeholder="Your Email" required>
+          <div class="plan-output" id="planOutput" aria-live="polite">
+            <div class="plan-summary" id="planSummary"></div>
+            <div class="verdict" id="planVerdict"></div>
+            <div class="cols-2">
+              <div class="card budget-card">
+                <h3>Where your budget goes</h3>
+                <div id="budgetBreakdown"></div>
+                <p class="fineprint">Split is a planning guide based on typical spending patterns for this kind of trip. All figures are estimates — actual prices vary by season, hotel class and how you travel.</p>
+              </div>
+              <div class="card days-card">
+                <h3 id="daysTitle">Your day-by-day plan</h3>
+                <div id="daysList"></div>
+                <p class="fineprint">Timings are suggestions, not bookings. Check opening days and weather locally — some sights close on specific weekdays, and mountain roads depend on conditions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. DESTINATION EXPLORER ============ -->
+      <section class="section band-paper" id="explore">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2>Destination Explorer</h2>
+            <p>Honest basics for every destination: when to go, what it's actually famous for, how many days it deserves, and what a day roughly costs per person. Daily costs exclude travel to the destination (flights / long-distance trains).</p>
+          </div>
+          <div class="chips" id="filterChips" role="group" aria-label="Filter destinations"></div>
+          <div class="dest-grid" id="destGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ 3. BUDGET CALCULATOR ============ -->
+      <section class="section band-ocean" id="budget">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2>Budget Calculator</h2>
+            <p>Working out a trip from scratch? Enter your own daily numbers and see the real total — per person and for the whole group. It updates as you type.</p>
+          </div>
+          <div class="calc-grid">
+            <form class="card form-card" id="calcForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cDays">Number of days</label>
+                  <input type="number" id="cDays" min="1" max="60" value="4" />
                 </div>
-                <div class="form-group">
-                    <input type="tel" id="phone" placeholder="Phone Number">
-                    <input type="text" id="subject" placeholder="Subject" required>
+                <div class="field">
+                  <label for="cTravellers">Travellers</label>
+                  <input type="number" id="cTravellers" min="1" max="30" value="2" />
                 </div>
-                <textarea id="message" placeholder="Your Message" required></textarea>
-                <button type="submit" class="submit-btn">Send Message</button>
+                <div class="field">
+                  <label for="cStay">Stay per person / night (₹)</label>
+                  <input type="number" id="cStay" min="0" step="100" value="1500" />
+                </div>
+                <div class="field">
+                  <label for="cFood">Food per person / day (₹)</label>
+                  <input type="number" id="cFood" min="0" step="50" value="800" />
+                </div>
+                <div class="field">
+                  <label for="cTransport">Local travel per person / day (₹)</label>
+                  <input type="number" id="cTransport" min="0" step="50" value="500" />
+                </div>
+                <div class="field">
+                  <label for="cActivities">Activities per person / day (₹)</label>
+                  <input type="number" id="cActivities" min="0" step="50" value="600" />
+                </div>
+                <div class="field full">
+                  <label for="cOneTime">Getting there, per person (₹) <span class="hint">— flights / train / bus to the destination and back, counted once</span></label>
+                  <input type="number" id="cOneTime" min="0" step="100" value="3000" />
+                </div>
+              </div>
+              <p class="fineprint" style="color:var(--ink-soft)">Tip: if two people share one hotel room, enter half the room rate as "stay per person".</p>
             </form>
+            <div class="card calc-result" aria-live="polite">
+              <span style="font-weight:700;font-size:.9rem">Estimated trip cost</span>
+              <div class="big" id="calcTotal">₹0</div>
+              <ul class="calc-lines" id="calcLines"></ul>
+              <div class="calc-per">
+                <div><b id="calcPerPerson">₹0</b><span>per person, full trip</span></div>
+                <div><b id="calcPerDay">₹0</b><span>per person, per day</span></div>
+              </div>
+              <p class="fineprint">This is your own arithmetic on your own numbers — an estimate to plan with, not a quote or a booking price.</p>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>TravelXpert</h3>
-                    <p>Your trusted travel partner for unforgettable experiences worldwide.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#destinations">Destinations</a></li>
-                        <li><a href="#packages">Packages</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact Info</h4>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, City 12345</p>
-                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
-                    <p><i class="fas fa-envelope"></i> info@travelxpert.com</p>
-                </div>
+      <!-- ============ 4. PACKING CHECKLIST ============ -->
+      <section class="section" id="packing">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <h2>Packing Checklist</h2>
+            <p>The list changes with where you're going and when. Mountains in winter and a beach in summer need very different bags. Tick items off as you pack.</p>
+          </div>
+          <form class="card form-card" id="packForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="kDest">Destination</label>
+                <select id="kDest"></select>
+              </div>
+              <div class="field">
+                <label for="kSeason">Season of travel</label>
+                <select id="kSeason">
+                  <option value="winter">Winter (Dec – Feb)</option>
+                  <option value="summer">Summer (Mar – Jun)</option>
+                  <option value="monsoon">Monsoon (Jul – Sep)</option>
+                  <option value="autumn">Autumn (Oct – Nov)</option>
+                </select>
+              </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 TravelXpert. All rights reserved.</p>
-            </div>
+          </form>
+          <div class="pack-progress">
+            <b id="packCount">0 of 0 packed</b>
+            <div class="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="packBarWrap"><i id="packBar" style="width:0%"></i></div>
+            <button type="button" class="btn btn-ghost" id="packReset" style="min-height:2.6rem;padding:.55rem 1rem">Untick all</button>
+          </div>
+          <div class="pack-grid" id="packGrid"></div>
+          <p class="fineprint" style="margin-top:1rem">Ticks live only on this page — if you reload, the list resets. Screenshot it or copy your plan before you close the tab.</p>
         </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h3>TravelXpert</h3>
+            <p>A free trip-planning toolbox: itineraries, budget maths and packing lists that run entirely in your browser. Built for travellers who plan before they spend.</p>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem">Tools</h3>
+            <ul>
+              <li><a href="#planner">Trip Planner</a></li>
+              <li><a href="#explore">Destination Explorer</a></li>
+              <li><a href="#budget">Budget Calculator</a></li>
+              <li><a href="#packing">Packing Checklist</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem">Popular right now</h3>
+            <ul>
+              <li><a href="#explore" data-goto-dest="goa">Goa</a></li>
+              <li><a href="#explore" data-goto-dest="manali">Manali</a></li>
+              <li><a href="#explore" data-goto-dest="ladakh">Ladakh</a></li>
+              <li><a href="#explore" data-goto-dest="bali">Bali</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="foot-note">Honest note: TravelXpert does not sell or book anything. Every cost shown is a rough planning estimate in Indian rupees based on typical mid-range travel spending — real prices change with season, availability and your choices. Always confirm prices, opening days, permits and weather locally before you travel.</p>
+      </div>
     </footer>
 
-    <script src="script.js"></script>
-</body>
+    <script>
+    "use strict";
+    /* ================= DATA ================= */
+    var DESTS = [
+      { id:"goa", name:"Goa", region:"Goa, India", tag:"Beach", tags:["beach"], intl:false,
+        img:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=1200&auto=format&fit=crop", alt:"Palm trees along Baga Beach in Goa",
+        bestTime:"Nov – Feb", famous:"Beaches, Portuguese-era churches, seafood shacks and nightlife",
+        idealDays:"4–5 days", idealMin:4, idealMax:5, costLow:2500, costHigh:4500,
+        spots:[
+          ["Baga & Calangute Beach","North Goa's busiest stretch — swim before noon, then a seafood lunch in a beach shack."],
+          ["Basilica of Bom Jesus, Old Goa","UNESCO-listed 1605 church holding the relics of St. Francis Xavier."],
+          ["Fort Aguada","17th-century Portuguese fort and lighthouse above the Mandovi estuary."],
+          ["Fontainhas, Panaji","The Latin Quarter — colourful Portuguese-era lanes, bakeries and art galleries."],
+          ["Anjuna Flea Market","The Wednesday market for clothes, spices and souvenirs (runs in season)."],
+          ["Dudhsagar Falls","Four-tiered waterfall on the Mandovi river; jeep trips run roughly Oct–May."],
+          ["Palolem Beach","Crescent-shaped South Goa beach, calmer than the north — kayak at sunrise."],
+          ["Chapora Fort","Hilltop fort ruins with a wide view over Vagator beach at sunset."],
+          ["Mandovi Sunset Cruise","Evening boat cruise from Panaji with Goan folk dance on board."],
+          ["Se Cathedral, Old Goa","One of Asia's largest churches, completed in 1619."]
+        ]},
+      { id:"manali", name:"Manali", region:"Himachal Pradesh, India", tag:"Mountains", tags:["mountains"], intl:false,
+        img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop", alt:"Snow-dusted peaks above the Manali valley in Himachal Pradesh",
+        bestTime:"Oct – Jun (snow Dec – Feb)", famous:"Solang Valley, mountain views, Old Manali cafés and the Beas river",
+        idealDays:"4–5 days", idealMin:4, idealMax:5, costLow:2000, costHigh:3500,
+        spots:[
+          ["Hidimba Devi Temple","1553 pagoda-style temple set in a cedar forest, dedicated to Hidimbi Devi."],
+          ["Solang Valley","Adventure meadow 14 km from town — paragliding, ropeway and snow activities."],
+          ["Old Manali","Cafés, guesthouses and the Manalsu stream, across the bridge from the main town."],
+          ["Vashisht Hot Springs","Sulphur hot springs and stone temples across the Beas from Manali."],
+          ["Jogini Falls","An easy hike from Vashisht village to a waterfall under the cliffs."],
+          ["Rohtang Pass","13,058 ft pass open roughly Jun–Oct — permits and weather decide the day."],
+          ["Mall Road","Manali's main street — woollens, momos and the town's evening buzz."],
+          ["Naggar Castle","The former Kullu raja's castle, now a hotel-museum with valley views."],
+          ["Beas River Walk","Riverside paths and picnic spots along the Beas in town."],
+          ["Manu Temple","Old Manali's temple to the sage Manu, up a steep lane."]
+        ]},
+      { id:"jaipur", name:"Jaipur", region:"Rajasthan, India", tag:"Heritage", tags:["heritage","city"], intl:false,
+        img:"https://images.unsplash.com/photo-1599661046289-e31897846e41?q=80&w=1200&auto=format&fit=crop", alt:"Hawa Mahal, the pink Palace of Winds in Jaipur",
+        bestTime:"Oct – Mar", famous:"Hawa Mahal, Amber Fort and the bazaars of the Pink City",
+        idealDays:"2–3 days", idealMin:2, idealMax:3, costLow:2000, costHigh:3500,
+        spots:[
+          ["Amber Fort","Hilltop fort-palace of the Kachhwaha Rajputs — go early for the Sheesh Mahal."],
+          ["Hawa Mahal","The 1799 Palace of Winds with 953 latticed windows."],
+          ["City Palace","Still home to Jaipur's royal family, with museums and courtyards."],
+          ["Jantar Mantar","UNESCO-listed 18th-century instruments, including the world's largest stone sundial."],
+          ["Nahargarh Fort","Sunset over the whole Pink City from the Aravalli ridge."],
+          ["Jal Mahal","A palace sitting in Man Sagar Lake, viewed from the promenade."],
+          ["Johari Bazaar","The old city's gem and jewellery market — haggle politely."],
+          ["Albert Hall Museum","Indo-Saracenic museum in Ram Niwas Garden, beautifully lit at night."],
+          ["Panna Meena ka Kund","A symmetrical 16th-century stepwell near Amber."],
+          ["Patrika Gate","Colourful painted gateway at Jawahar Circle — a quick photo stop."]
+        ]},
+      { id:"varanasi", name:"Varanasi", region:"Uttar Pradesh, India", tag:"Spiritual", tags:["spiritual","heritage"], intl:false,
+        img:"https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop", alt:"The ghats of Varanasi along the Ganges at sunrise",
+        bestTime:"Nov – Feb", famous:"Ganga aarti, the ghats, Kashi Vishwanath Temple and Banarasi silk",
+        idealDays:"2–3 days", idealMin:2, idealMax:3, costLow:1500, costHigh:2800,
+        spots:[
+          ["Sunrise Boat Ride","Row past the ghats at dawn as the city wakes on the Ganga."],
+          ["Ganga Aarti at Dashashwamedh Ghat","The fire ritual performed every evening at sunset — watch from a boat."],
+          ["Kashi Vishwanath Temple","One of the 12 Jyotirlingas; the corridor now links the temple to the ghat."],
+          ["Sarnath","Where the Buddha gave his first sermon — Dhamek Stupa and museum, 10 km away."],
+          ["Assi Ghat","The southernmost ghat — morning yoga, cafés and bookshops nearby."],
+          ["Old City Lanes","Get happily lost in the galis — silk shops, lassi and street snacks."],
+          ["Manikarnika Ghat","The main cremation ghat. Visit quietly and respectfully; no photography."],
+          ["BHU & Bharat Kala Bhavan","Banaras Hindu University's campus and its museum of Indian art."],
+          ["Ramnagar Fort","18th-century fort and museum across the river."],
+          ["Silk Weaving Quarter","Watch Banarasi sarees being woven on handlooms in Madanpura."]
+        ]},
+      { id:"kerala", name:"Kerala", region:"Kerala, India", tag:"Nature", tags:["nature","beach"], intl:false,
+        img:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=1200&auto=format&fit=crop", alt:"Tea gardens covering the hills of Munnar, Kerala",
+        bestTime:"Sep – Mar", famous:"Backwater houseboats, tea gardens, Ayurveda and Kathakali",
+        idealDays:"5–7 days", idealMin:5, idealMax:7, costLow:2800, costHigh:4800,
+        spots:[
+          ["Alleppey Houseboat Cruise","Drift through the backwaters past paddy fields and village life."],
+          ["Fort Kochi","Chinese fishing nets, colonial streets and art cafés."],
+          ["Mattancherry Palace","The 'Dutch Palace', known for its superb Ramayana murals."],
+          ["Munnar Tea Gardens","Rolling tea estates at about 1,600 m — visit a tea factory and museum."],
+          ["Eravikulam National Park","Home of the endangered Nilgiri tahr, in the Rajamalai hills."],
+          ["Kathakali Performance","Kerala's classical dance-drama — arrive early to watch the makeup being applied."],
+          ["Varkala Cliff Beach","A beach below red cliffs, with cafés along the cliff path."],
+          ["Kumarakom Bird Sanctuary","Backwater bird sanctuary on the banks of Vembanad Lake."],
+          ["Athirappilly Falls","Kerala's largest waterfall, about 80 ft tall, in the Sholayar forest."],
+          ["Jew Town, Kochi","Spice godowns and the Paradesi Synagogue, built in 1568."]
+        ]},
+      { id:"ladakh", name:"Ladakh (Leh)", region:"Ladakh, India", tag:"Mountains", tags:["mountains","nature"], intl:false,
+        img:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop", alt:"Pangong Lake with barren mountains in Ladakh",
+        bestTime:"May – Sep", famous:"Pangong Lake, Nubra Valley, high mountain passes and monasteries",
+        idealDays:"6–8 days", idealMin:6, idealMax:8, costLow:3000, costHigh:5000,
+        spots:[
+          ["Leh Palace & Old Town","Take it slow on day one — the 17th-century palace and bazaar at 3,500 m."],
+          ["Shanti Stupa","White stupa above Leh; sunset views over the Indus valley."],
+          ["Thiksey Monastery","A 12-storey monastery resembling the Potala — morning prayers are special."],
+          ["Pangong Tso","The high-altitude lake that shifts from blue to turquoise; a 5–6 hour drive from Leh."],
+          ["Khardung La","One of the world's highest motorable passes, at about 5,359 m."],
+          ["Nubra Valley & Hunder","Cold-desert dunes and double-humped Bactrian camels."],
+          ["Magnetic Hill & Sangam","The gravity-hill illusion and the Indus–Zanskar confluence near Nimmu."],
+          ["Hemis Monastery","Ladakh's largest monastery, famous for its summer festival."],
+          ["Hall of Fame Museum","Indian Army museum on the Leh–Kargil road."],
+          ["Tso Moriri","A quieter, higher lake near Korzok village — a long but rewarding day."]
+        ]},
+      { id:"udaipur", name:"Udaipur", region:"Rajasthan, India", tag:"Heritage", tags:["heritage"], intl:false,
+        img:"https://images.unsplash.com/photo-1568495248636-6432b97bd949?q=80&w=1200&auto=format&fit=crop", alt:"City Palace on the shore of Lake Pichola, Udaipur at sunset",
+        bestTime:"Sep – Mar", famous:"Lake Pichola, the City Palace and whitewashed old-city lanes",
+        idealDays:"2–3 days", idealMin:2, idealMax:3, costLow:2200, costHigh:3800,
+        spots:[
+          ["City Palace","Rajasthan's largest palace complex, on the banks of Lake Pichola."],
+          ["Lake Pichola Boat Ride","Boat across to Jag Mandir island — the sunset ride is the best value."],
+          ["Jagdish Temple","A 1651 Indo-Aryan temple just outside the City Palace gate."],
+          ["Saheliyon ki Bari","A garden of fountains built for the royal ladies-in-waiting."],
+          ["Fateh Sagar Lake","The locals' favourite lake — cycle the promenade or boat to Nehru Park."],
+          ["Sajjangarh Monsoon Palace","Hilltop palace with the best sunset panorama of Udaipur."],
+          ["Bagore ki Haveli","Evening Rajasthani folk dance and puppet show at Gangaur Ghat."],
+          ["Shilpgram","A rural arts and crafts village, liveliest during the December festival."],
+          ["Vintage Car Museum","The royal collection — Rolls-Royces, Cadillacs and more."],
+          ["Ambrai Ghat","A quiet ghat facing the Lake Palace — Udaipur's classic view."]
+        ]},
+      { id:"darjeeling", name:"Darjeeling", region:"West Bengal, India", tag:"Mountains", tags:["mountains","nature"], intl:false,
+        img:"https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop", alt:"Tea gardens in Darjeeling with Kanchenjunga in the distance",
+        bestTime:"Mar – May & Oct – Dec", famous:"Tea gardens, Kanchenjunga views and the UNESCO toy train",
+        idealDays:"3–4 days", idealMin:3, idealMax:4, costLow:2000, costHigh:3500,
+        spots:[
+          ["Tiger Hill Sunrise","Kanchenjunga turning gold at dawn; on very clear days Everest is visible."],
+          ["Toy Train Ride","The UNESCO-listed Darjeeling Himalayan Railway — take the Batasia Loop joyride."],
+          ["Ghoom Monastery","One of Darjeeling's oldest Tibetan monasteries, near Ghoom station."],
+          ["Happy Valley Tea Estate","Walk the tea bushes and watch orthodox tea being made."],
+          ["Peace Pagoda","The Japanese Peace Pagoda and temple above the town."],
+          ["HMI & Padmaja Naidu Zoo","The Himalayan Mountaineering Institute and a zoo known for red pandas."],
+          ["Chowrasta & Mall Road","The town square — bookshops, cafés and Glenary's bakery."],
+          ["Rock Garden","A terraced garden and waterfall at Ganga Maya Park, a short drive down."],
+          ["Observatory Hill","The Mahakal temple and prayer flags above Chowrasta."],
+          ["Batasia Loop","The spiral railway loop with a war memorial and mountain views."]
+        ]},
+      { id:"bali", name:"Bali", region:"Indonesia", tag:"Beach", tags:["beach","nature"], intl:true,
+        img:"https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=1200&auto=format&fit=crop", alt:"Rice terraces and a temple in Bali, Indonesia",
+        bestTime:"Apr – Oct", famous:"Temples, rice terraces, surf beaches and volcano treks",
+        idealDays:"5–7 days", idealMin:5, idealMax:7, costLow:4500, costHigh:7500,
+        spots:[
+          ["Uluwatu Temple","Cliff-top temple at sunset, followed by the Kecak fire dance."],
+          ["Tegalalang Rice Terraces","Ubud's famous emerald terraces — go early to beat the crowds."],
+          ["Sacred Monkey Forest, Ubud","A forest sanctuary with temples and long-tailed macaques."],
+          ["Tanah Lot","A sea temple on a rock — Bali's most photographed sunset."],
+          ["Tirta Empul","The water purification temple near Tampaksiring; a sarong is required."],
+          ["Mount Batur Sunrise Trek","A guided two-hour climb to a 1,717 m caldera rim — use a licensed guide."],
+          ["Seminyak & Canggu","Surf schools, beach clubs and cafés on Bali's west coast."],
+          ["Nusa Penida Day Trip","Kelingking Beach and Angel's Billabong, by fast boat from Sanur."],
+          ["Ubud Market & Palace","The art market and royal palace in the centre of Ubud."],
+          ["Besakih Great Temple","Bali's largest temple complex, on the slopes of Mount Agung."]
+        ]},
+      { id:"dubai", name:"Dubai", region:"United Arab Emirates", tag:"City", tags:["city"], intl:true,
+        img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop", alt:"Dubai skyline with the Burj Khalifa at sunset",
+        bestTime:"Nov – Mar", famous:"Burj Khalifa, giant malls, old Dubai and desert safaris",
+        idealDays:"4–5 days", idealMin:4, idealMax:5, costLow:6000, costHigh:10000,
+        spots:[
+          ["Burj Khalifa","The At The Top decks on levels 124–125 — book ahead; sunset slots cost more."],
+          ["Dubai Mall & Fountain","One of the world's largest malls; the fountain show runs every evening."],
+          ["Desert Safari","Dune drive, camel ride and a camp dinner — choose a licensed operator."],
+          ["Old Dubai & Al Fahidi","Wind-tower houses and an abra boat ride across Dubai Creek."],
+          ["Gold & Spice Souks","Deira's traditional markets — bargain for saffron, spices and gold."],
+          ["Palm Jumeirah","The palm-shaped island; see it from The View at The Palm."],
+          ["Dubai Marina & JBR","An evening walk along the marina promenade and The Beach at JBR."],
+          ["Museum of the Future","The torus-shaped museum on Sheikh Zayed Road; tickets sell out early."],
+          ["Miracle Garden","A vast seasonal flower garden, open roughly Oct–May."],
+          ["Abu Dhabi Day Trip","The Sheikh Zayed Grand Mosque is about 1.5 hours away by road."]
+        ]},
+      { id:"bangkok", name:"Bangkok", region:"Thailand", tag:"City", tags:["city","heritage"], intl:true,
+        img:"https://images.unsplash.com/photo-1508009603885-50cf7c579365?q=80&w=1200&auto=format&fit=crop", alt:"The Grand Palace in Bangkok, Thailand at golden hour",
+        bestTime:"Nov – Feb", famous:"Grand Palace temples, street food and huge markets",
+        idealDays:"3–4 days", idealMin:3, idealMax:4, costLow:3500, costHigh:6000,
+        spots:[
+          ["Grand Palace & Wat Phra Kaew","Thailand's most sacred temple complex — a strict dress code applies."],
+          ["Wat Pho","The 46 m Reclining Buddha and Thailand's first traditional massage school."],
+          ["Wat Arun","The porcelain-spired Temple of Dawn, across the river."],
+          ["Chao Phraya River Boat","The hop-on tourist boat links the old city's main piers."],
+          ["Chatuchak Weekend Market","One of the world's largest markets — go on a Saturday or Sunday morning."],
+          ["Yaowarat, Chinatown","Bangkok's best street-food street after dark."],
+          ["Floating Market Trip","Damnoen Saduak, or the more local Amphawa market on weekends."],
+          ["Jim Thompson House","The Thai silk pioneer's teak house and museum near Siam."],
+          ["Asiatique Riverfront","A night market and ferris wheel on the river."],
+          ["Ayutthaya Day Trip","The old capital's temple ruins, about 1.5 hours by train or van."]
+        ]},
+      { id:"maldives", name:"Maldives", region:"Maldives", tag:"Island", tags:["beach"], intl:true,
+        img:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1200&auto=format&fit=crop", alt:"Overwater villas above a turquoise lagoon in the Maldives",
+        bestTime:"Nov – Apr", famous:"Overwater villas, coral reefs, diving and sandbanks",
+        idealDays:"4–5 days", idealMin:4, idealMax:5, costLow:12000, costHigh:25000,
+        spots:[
+          ["House-Reef Snorkelling","Most resorts sit on a reef — turtles and reef sharks are common sightings."],
+          ["Sandbank Trip","A strip of white sand in the middle of the lagoon, for swimming and photos."],
+          ["Dolphin Cruise","Sunset boat trips often meet pods of spinner dolphins."],
+          ["Scuba Diving","Dive sites for every level — carry your certification card."],
+          ["Malé City Tour","The capital: the Hukuru Miskiy (Old Friday Mosque) and the fish market."],
+          ["Maafushi Local Island","A guesthouse island with a bikini beach — the budget way to see the Maldives."],
+          ["Sunset Fishing","Traditional hand-line fishing trips run from most resorts."],
+          ["Bioluminescent Plankton","A glowing 'sea of stars' appears on some atolls, mostly Jun–Oct — never guaranteed."],
+          ["Island Hopping","Visit a local island and an uninhabited picnic island in one trip."],
+          ["Spa & Slow Day","Overwater spas are a Maldives signature — book one treatment, not five."]
+        ]}
+    ];
+
+    var GENERIC = {
+      "Beach":[["Slow beach morning","Pick a quieter stretch of sand, swim early and keep the afternoon for shade and a long lunch."],
+               ["Local food trail","Skip the hotel menu — find where locals eat fish curry, thalis or street snacks."],
+               ["Sunset point","Ask locally for the best sunset spot and reach 30 minutes early."]],
+      "Mountains":[["Viewpoint & café morning","A slow start: a viewpoint, a hot drink and no fixed plan till lunch."],
+               ["Short local hike","Pick a marked village trail (2–3 hours) and hire a local guide if unsure."],
+               ["Market & monastery/church stop","Browse the local market, then a quiet place of worship nearby."]],
+      "Heritage":[["Old-city walking loop","Walk the oldest lanes with a paper map — the best details are on foot."],
+               ["Museum hour","One museum, done properly, beats three rushed ones."],
+               ["Craft & bazaar time","Watch a local craft being made before you buy anything."]],
+      "Spiritual":[["Early aarti / prayer time","Start before dawn — the town is at its most itself in the first hour."],
+               ["Sit by the water / old town","No agenda: sit, watch, and let the place slow you down."],
+               ["Local prasad & sweets","Try the town's famous sweet or prasad shop everyone queues at."]],
+      "Nature":[["Nature walk","A guided walk — you'll spot and learn far more than alone."],
+               ["Village visit","Visit a nearby village for local food and everyday life."],
+               ["Golden-hour photography","Plan one outing purely around the evening light."]],
+      "City":[["Neighbourhood wander","Pick one neighbourhood and explore it on foot or by local transport."],
+               ["Food street evening","Graze through the city's best-known food street for dinner."],
+               ["Viewpoint at dusk","Find the city's rooftop or tower viewpoint for the evening skyline."]],
+      "Island":[["Lagoon swim & snorkel","Another reef session — the light is best before 10 am."],
+               ["Boat trip","A half-day boat outing: snorkel stops, a sandbank, maybe dolphins."],
+               ["Beach day, no plan","Books, shade and the sea. Schedule nothing else."]]
+    };
+
+    var PACK_BASE = ["Government photo ID","Phone + charger","Power bank","Personal medicines (with prescriptions)","Toiletries kit","Comfortable walking shoes","Small day backpack","Reusable water bottle","Sunscreen","Sunglasses","Basic first aid — band-aids, antiseptic, ORS","Cash + UPI / bank cards","Phone photos of all bookings & ID"];
+    var PACK_TYPE = {
+      "Beach":["Swimwear","Quick-dry towel","Flip-flops / sandals","Waterproof phone pouch","SPF 50 sunscreen","Dry bag for boat rides"],
+      "Mountains":["Warm layers — fleece + insulated jacket","Thermals (top & bottom)","Woollen cap & gloves","Sturdy shoes with grip","Lip balm & rich moisturiser","Torch / headlamp"],
+      "Heritage":["Modest outfit for temples & palaces","Light scarf or shawl","Comfortable sandals","Small sling bag for crowded bazaars","Sun hat"],
+      "Spiritual":["Modest clothing covering shoulders & knees","Scarf / head covering","Slip-on footwear for temple visits","Small towel","Change of clothes (for early-morning rituals)"],
+      "Nature":["Insect repellent","Rain cover for your backpack","Binoculars (great for bird sanctuaries)","Camera with spare memory card","Light trekking shoes"],
+      "City":["Comfortable city walking shoes","Cross-body bag (safer in crowds)","Portable umbrella","Reusable shopping bag","Offline maps downloaded"],
+      "Island":["Swimwear (two sets)","Reef-safe sunscreen","Snorkel mask, if you own one","Motion-sickness tablets for boat rides","Waterproof dry bag","After-sun / aloe gel"]
+    };
+    var PACK_SEASON = {
+      "winter":["Heavy jacket (essential for the north & hills)","Extra woollens for early mornings","Moisturiser & lip balm for dry cold air"],
+      "summer":["Breathable cotton clothes","Cap / wide-brim hat","ORS & electrolytes","Extra sunscreen","Light cotton scarf (sun + AC)"],
+      "monsoon":["Rain jacket or poncho","Waterproof covers for shoes & bag","Ziplock pouches for phone & documents","Quick-dry clothes","Spare pair of socks"],
+      "autumn":["Light jacket for cool evenings","Layers you can add or remove","Closed shoes for early-morning outings"]
+    };
+    var PACK_INTL = ["Passport (valid 6+ months)","Visa printouts / e-visa copies","Forex card or local currency","Universal travel adapter","Travel insurance documents","Embassy & bank emergency numbers saved offline"];
+
+    /* ================= HELPERS ================= */
+    function $(id){ return document.getElementById(id); }
+    function inr(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function destById(id){ for (var i=0;i<DESTS.length;i++) if (DESTS[i].id===id) return DESTS[i]; return DESTS[0]; }
+    function fmtDate(d){ return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}); }
+
+    /* ================= POPULATE SELECTS ================= */
+    var pDest = $("pDest"), kDest = $("kDest");
+    DESTS.forEach(function(d){
+      var o1 = document.createElement("option"); o1.value=d.id; o1.textContent = d.name + " — " + d.region; pDest.appendChild(o1);
+      var o2 = document.createElement("option"); o2.value=d.id; o2.textContent = d.name; kDest.appendChild(o2);
+    });
+    pDest.value = "goa"; kDest.value = "goa";
+
+    var today = new Date(); today.setHours(0,0,0,0);
+    function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+    var defStart = new Date(today.getTime() + 7*864e5), defEnd = new Date(today.getTime() + 11*864e5);
+    $("pStart").min = iso(today); $("pEnd").min = iso(today);
+    $("pStart").value = iso(defStart); $("pEnd").value = iso(defEnd);
+
+    /* ================= EXPLORER ================= */
+    var FILTERS = [["all","All"],["beach","Beaches"],["mountains","Mountains"],["heritage","Heritage"],["spiritual","Spiritual"],["nature","Nature"],["city","Cities"],["intl","International"]];
+    var chipsWrap = $("filterChips"), destGrid = $("destGrid"), activeFilter = "all";
+    FILTERS.forEach(function(f){
+      var b = document.createElement("button");
+      b.type="button"; b.className="chip"; b.textContent=f[1]; b.dataset.filter=f[0];
+      b.setAttribute("aria-pressed", f[0]==="all" ? "true" : "false");
+      b.addEventListener("click", function(){
+        activeFilter = f[0];
+        var all = chipsWrap.querySelectorAll(".chip");
+        for (var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed", all[i].dataset.filter===activeFilter ? "true":"false");
+        renderDests();
+      });
+      chipsWrap.appendChild(b);
+    });
+    function renderDests(){
+      destGrid.innerHTML = "";
+      DESTS.forEach(function(d){
+        var show = activeFilter==="all" || (activeFilter==="intl" ? d.intl : d.tags.indexOf(activeFilter)>-1);
+        if (!show) return;
+        var card = document.createElement("article");
+        card.className = "dest-card";
+        card.innerHTML =
+          '<img src="'+d.img+'" alt="'+esc(d.alt)+'" loading="lazy" />' +
+          '<div class="dest-body">' +
+            '<div class="dest-top"><div><h3>'+esc(d.name)+'</h3><div class="dest-region">'+esc(d.region)+'</div></div><span class="dest-tag">'+esc(d.tag)+'</span></div>' +
+            '<p class="dest-famous">'+esc(d.famous)+'</p>' +
+            '<ul class="dest-facts">' +
+              '<li><span>Best time to visit</span><span>'+esc(d.bestTime)+'</span></li>' +
+              '<li><span>Ideal trip length</span><span>'+esc(d.idealDays)+'</span></li>' +
+              '<li><span>Est. cost / person / day</span><span>'+inr(d.costLow)+' – '+inr(d.costHigh)+'</span></li>' +
+            '</ul>' +
+            '<button type="button" class="btn btn-amber" data-plan="'+d.id+'">Plan this trip</button>' +
+          '</div>';
+        destGrid.appendChild(card);
+      });
+      var btns = destGrid.querySelectorAll("[data-plan]");
+      for (var i=0;i<btns.length;i++){
+        btns[i].addEventListener("click", function(){
+          var id = this.getAttribute("data-plan");
+          pDest.value = id; kDest.value = id; renderPacking();
+          document.getElementById("planner").scrollIntoView({behavior:"smooth"});
+        });
+      }
+    }
+    renderDests();
+
+    /* Footer quick links */
+    var gotoLinks = document.querySelectorAll("[data-goto-dest]");
+    for (var gi=0; gi<gotoLinks.length; gi++){
+      gotoLinks[gi].addEventListener("click", function(){
+        var d = destById(this.getAttribute("data-goto-dest"));
+        activeFilter = "all";
+        var all = chipsWrap.querySelectorAll(".chip");
+        for (var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed", all[i].dataset.filter==="all" ? "true":"false");
+        renderDests();
+      });
+    }
+
+    /* ================= TRIP PLANNER ================= */
+    var lastPlanText = "";
+    function slotHTML(label, spot){
+      return '<div class="slot"><em>'+label+'</em><p><b>'+esc(spot[0])+'</b>'+esc(spot[1])+'</p></div>';
+    }
+    function buildPlan(){
+      var err = $("plannerError"); err.classList.remove("show"); err.textContent = "";
+      var d = destById(pDest.value);
+      var start = new Date($("pStart").value + "T00:00:00");
+      var end = new Date($("pEnd").value + "T00:00:00");
+      var travellers = parseInt($("pTravellers").value, 10);
+      var budget = parseFloat($("pBudget").value);
+      if (isNaN(start.getTime()) || isNaN(end.getTime())){ err.textContent = "Please pick both a start and an end date."; err.classList.add("show"); return; }
+      if (end < start){ err.textContent = "Your end date is before your start date — please fix the dates."; err.classList.add("show"); return; }
+      if (!travellers || travellers < 1){ err.textContent = "Add at least 1 traveller."; err.classList.add("show"); return; }
+      if (!budget || budget < 1000){ err.textContent = "Enter a total budget of at least ₹1,000 so the split makes sense."; err.classList.add("show"); return; }
+
+      var days = Math.round((end - start) / 864e5) + 1;
+      var planDays = Math.min(days, 14);
+      var perPerson = budget / travellers;
+      var ppd = budget / travellers / days;
+
+      /* --- summary --- */
+      $("planSummary").innerHTML =
+        '<div class="stat-box"><b>'+esc(d.name)+'</b><span>'+esc(d.region)+'</span></div>' +
+        '<div class="stat-box alt"><b>'+days+' day'+(days>1?"s":"")+'</b><span>'+fmtDate(start)+' → '+fmtDate(end)+'</span></div>' +
+        '<div class="stat-box alt"><b>'+inr(budget)+'</b><span>total budget · '+travellers+' traveller'+(travellers>1?"s":"")+'</span></div>' +
+        '<div class="stat-box"><b>'+inr(perPerson)+'</b><span>per person · '+inr(ppd)+' per person/day</span></div>';
+
+      /* --- verdict --- */
+      var v = $("planVerdict"), vtxt;
+      if (ppd < d.costLow){
+        v.className = "verdict tight";
+        vtxt = "Honest check: at " + inr(ppd) + " per person per day, this budget is below the typical " + inr(d.costLow) + "–" + inr(d.costHigh) + " range for " + d.name + ". The plan still works — lean on budget stays, local food and free sights, or add roughly " + inr((d.costLow - ppd) * travellers * days) + " to travel comfortably.";
+      } else if (ppd > d.costHigh){
+        v.className = "verdict good";
+        vtxt = "Good news: at " + inr(ppd) + " per person per day you're above the typical " + inr(d.costLow) + "–" + inr(d.costHigh) + " range for " + d.name + " — there's room for a nicer stay or a splurge experience without breaking the plan.";
+      } else {
+        v.className = "verdict good";
+        vtxt = "This budget sits right inside the typical range for " + d.name + " (" + inr(d.costLow) + "–" + inr(d.costHigh) + " per person per day). The split below should hold up if you book stays a few weeks ahead.";
+      }
+      if (days > 14) vtxt += " Your trip is " + days + " days — the itinerary below details the first 14; repeat your favourite days or slow down for the rest.";
+      if (days < d.idealMin) vtxt += " Note: " + d.name + " usually deserves " + d.idealDays + " — this is a highlights-only version.";
+      v.textContent = vtxt;
+
+      /* --- budget split (sums exactly to budget) --- */
+      var parts = [
+        ["Stay", 0.38], ["Food & drink", 0.24], ["Local travel", 0.14], ["Activities & entry fees", 0.16], ["Buffer & shopping", 0.08]
+      ];
+      var amounts = parts.map(function(p){ return Math.round(budget * p[1] / 10) * 10; });
+      var diff = budget - amounts.reduce(function(a,b){ return a+b; }, 0);
+      amounts[0] += diff;
+      var bHTML = "";
+      parts.forEach(function(p, i){
+        bHTML += '<div class="brow"><div class="brow-top"><span>'+p[0]+'</span><span>'+inr(amounts[i])+'</span></div>' +
+                 '<div class="bar'+(i%2? " ocean":"")+'"><i style="width:'+Math.round(amounts[i]/budget*100)+'%"></i></div></div>';
+      });
+      bHTML += '<div class="budget-total"><span>Total</span><span>'+inr(budget)+'</span></div>';
+      $("budgetBreakdown").innerHTML = bHTML;
+
+      /* --- itinerary --- */
+      var pool = d.spots.slice();
+      var generics = (GENERIC[d.tag] || GENERIC["City"]).slice();
+      var gi2 = 0;
+      function nextSpot(){
+        if (pool.length) return pool.shift();
+        var g = generics[gi2 % generics.length]; gi2++;
+        return g;
+      }
+      var daysHTML = "", planLines = [];
+      for (var day = 1; day <= planDays; day++){
+        var date = new Date(start.getTime() + (day-1) * 864e5);
+        var m, a, e;
+        if (day === 1){
+          m = ["Arrive in " + d.name, "Reach by late morning, check in, freshen up and get your bearings with a short walk nearby."];
+          a = nextSpot(); e = nextSpot();
+        } else if (day === planDays && days > 1){
+          m = nextSpot();
+          a = ["Souvenirs & last looks", "Pick up gifts and local specialties, revisit one favourite spot, and keep the evening easy."];
+          e = ["Head home", "Check out, leave for the station/airport with time to spare, and back up your photos."];
+        } else {
+          m = nextSpot(); a = nextSpot(); e = nextSpot();
+        }
+        daysHTML += '<div class="day"><div class="day-head"><b>Day '+day+'</b><span>'+fmtDate(date)+'</span></div>' +
+                    slotHTML("Morning", m) + slotHTML("Afternoon", a) + slotHTML("Evening", e) + '</div>';
+        planLines.push("Day " + day + " (" + fmtDate(date) + ")\n  Morning: " + m[0] + " — " + m[1] + "\n  Afternoon: " + a[0] + " — " + a[1] + "\n  Evening: " + e[0] + " — " + e[1]);
+      }
+      $("daysTitle").textContent = "Your day-by-day plan — " + d.name;
+      $("daysList").innerHTML = daysHTML;
+
+      lastPlanText = "TRAVELXPERT TRIP PLAN\n" + d.name + " (" + d.region + ")\n" + fmtDate(start) + " to " + fmtDate(end) + " · " + days + " days · " + travellers + " traveller(s)\nTotal budget: " + inr(budget) + " (" + inr(perPerson) + " per person)\nSplit: " + parts.map(function(p,i){ return p[0] + " " + inr(amounts[i]); }).join(" · ") + "\n\n" + planLines.join("\n\n") + "\n\nAll costs are planning estimates, not bookings.";
+      $("copyPlanBtn").hidden = false;
+      $("planOutput").classList.add("show");
+      $("planOutput").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    $("plannerForm").addEventListener("submit", function(ev){ ev.preventDefault(); buildPlan(); });
+    $("copyPlanBtn").addEventListener("click", function(){
+      var btn = this;
+      function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy plan as text"; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lastPlanText).then(done, function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = lastPlanText; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+
+    /* ================= BUDGET CALCULATOR ================= */
+    function num(id){ var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+    function calc(){
+      var days = Math.max(1, Math.round(num("cDays"))), trav = Math.max(1, Math.round(num("cTravellers")));
+      var stay = num("cStay"), food = num("cFood"), trans = num("cTransport"), act = num("cActivities"), once = num("cOneTime");
+      var lines = [
+        ["Stay — " + inr(stay) + " × " + days + " nights", stay * days],
+        ["Food — " + inr(food) + " × " + days + " days", food * days],
+        ["Local travel — " + inr(trans) + " × " + days + " days", trans * days],
+        ["Activities — " + inr(act) + " × " + days + " days", act * days],
+        ["Getting there (one-time)", once]
+      ];
+      var pp = lines.reduce(function(a,l){ return a + l[1]; }, 0);
+      $("calcLines").innerHTML = lines.map(function(l){
+        return "<li><span>" + esc(l[0]) + " <span style='color:var(--ink-soft)'>(per person)</span></span><b>" + inr(l[1]) + "</b></li>";
+      }).join("");
+      $("calcTotal").textContent = inr(pp * trav);
+      $("calcPerPerson").textContent = inr(pp);
+      $("calcPerDay").textContent = inr(pp / days);
+    }
+    ["cDays","cTravellers","cStay","cFood","cTransport","cActivities","cOneTime"].forEach(function(id){
+      $(id).addEventListener("input", calc);
+    });
+    calc();
+
+    /* ================= PACKING ================= */
+    function renderPacking(){
+      var d = destById(kDest.value);
+      var season = $("kSeason").value;
+      var seasonItems = PACK_SEASON[season] || [];
+      if (season === "winter"){
+        var coldPlace = d.tag === "Mountains" || d.id === "jaipur" || d.id === "udaipur" || d.id === "varanasi";
+        if (!coldPlace) seasonItems = ["Light jacket for cool evenings and strong AC","Moisturiser for drier winter air","Closed shoes for early-morning starts"];
+      }
+      var groups = [
+        ["Essentials — every trip", PACK_BASE],
+        ["For " + d.name + " (" + d.tag.toLowerCase() + " trip)", PACK_TYPE[d.tag] || []],
+        ["For the season", seasonItems]
+      ];
+      if (d.intl) groups.push(["International travel documents", PACK_INTL]);
+      if (d.id === "ladakh") groups.push(["High-altitude extras", ["Acclimatisation day planned (no exertion on day 1)","Diamox only if your doctor advises it","Sunglasses with strong UV protection","Extra batteries — cold drains them fast"]]);
+      var grid = $("packGrid"); grid.innerHTML = "";
+      groups.forEach(function(g){
+        if (!g[1].length) return;
+        var box = document.createElement("div"); box.className = "pack-group";
+        var html = "<h4>" + esc(g[0]) + "</h4>";
+        g[1].forEach(function(item){
+          html += '<label class="pack-item"><input type="checkbox" class="pack-check" /><span>' + esc(item) + "</span></label>";
+        });
+        box.innerHTML = html;
+        grid.appendChild(box);
+      });
+      var checks = grid.querySelectorAll(".pack-check");
+      for (var i=0;i<checks.length;i++) checks[i].addEventListener("change", updatePackProgress);
+      updatePackProgress();
+    }
+    function updatePackProgress(){
+      var all = document.querySelectorAll(".pack-check");
+      var done = 0;
+      for (var i=0;i<all.length;i++) if (all[i].checked) done++;
+      $("packCount").textContent = done + " of " + all.length + " packed";
+      var pct = all.length ? Math.round(done / all.length * 100) : 0;
+      $("packBar").style.width = pct + "%";
+      $("packBarWrap").setAttribute("aria-valuenow", pct);
+    }
+    kDest.addEventListener("change", renderPacking);
+    $("kSeason").addEventListener("change", renderPacking);
+    $("packReset").addEventListener("click", function(){
+      var all = document.querySelectorAll(".pack-check");
+      for (var i=0;i<all.length;i++) all[i].checked = false;
+      updatePackProgress();
+    });
+    renderPacking();
+
+    /* Keep planner & packing destination in sync */
+    pDest.addEventListener("change", function(){ kDest.value = pDest.value; renderPacking(); });
+    </script>
+  </body>
 </html>
